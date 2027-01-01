@@ -46,7 +46,9 @@ Out of scope:
   [Renovate](https://docs.renovatebot.com/) keeps the pins current via
   `helpers:pinGitHubActionDigests`.
 - Dependency update PRs (Renovate) must pass CI before auto-merging;
-  majors require manual review. See [`renovate.json`](renovate.json).
+  majors require manual review. See [`renovate.json`](renovate.json) and
+  the shared [renovate-config](https://github.com/tanem/renovate-config)
+  it extends.
 - **The Content Security Policy is enforced at build time**, not just
   documented: `vite.config.ts` injects `connect-src 'none'` (and a
   matching restrictive policy for scripts, styles, and other fetch

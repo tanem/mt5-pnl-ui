@@ -44,10 +44,10 @@ passphrase, and confirm the dashboard renders and the figures match what
 
 ## Dependency updates
 
-Dependencies are kept current by [Renovate](https://docs.renovatebot.com/) (config: [`renovate.json`](renovate.json)), covering npm packages and GitHub Actions:
+Dependencies are kept current by [Renovate](https://docs.renovatebot.com/) (config: [`renovate.json`](renovate.json), on top of the shared [renovate-config](https://github.com/tanem/renovate-config)), covering npm packages, GitHub Actions and the Node version in [`.nvmrc`](.nvmrc):
 
 - Actions are pinned to commit SHAs (not mutable tags) for supply-chain integrity; Renovate keeps the SHA and its version comment current.
-- Digest, minor, and patch updates auto-merge once CI passes; majors open a PR for review.
+- Digest, minor, and patch updates auto-merge once CI passes; majors open a PR for review. Updates wait until a release is three days old, except security fixes.
 - Lock file maintenance refreshes `package-lock.json` so transitive dependencies move to their newest in-range versions, security fixes included. These PRs do not auto-merge.
 - Renovate checks direct dependencies against the [OSV](https://osv.dev/) vulnerability database and opens a fix PR when one has a known vulnerability. The Dependency Dashboard issue lists those advisories.
 

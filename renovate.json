@@ -1,26 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "skipInstalls is false because npm 12 fails lock-only updates with EALLOWREMOTE (issue 23). Remove it once Renovate runs an npm release that contains https://github.com/npm/cli/pull/9818",
-  "dependencyDashboardOSVVulnerabilitySummary": "all",
   "extends": [
-    "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "github>tanem/renovate-config"
   ],
-  "lockFileMaintenance": {
-    "enabled": true
-  },
-  "osvVulnerabilityAlerts": true,
-  "skipInstalls": false,
-  "packageRules": [
-    {
-      "description": "Auto-merge digest, minor and patch updates once CI passes",
-      "matchUpdateTypes": ["digest", "minor", "patch"],
-      "automerge": true
-    },
-    {
-      "description": "Major updates always open a PR for review",
-      "matchUpdateTypes": ["major"],
-      "automerge": false
-    }
-  ]
+  "skipInstalls": false
 }
