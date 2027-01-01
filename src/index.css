@@ -121,9 +121,13 @@
 
   /* --- data-tone: the shared P&L tone language --- */
 
-  /* Stat tiles: a tone edge and a tone-coloured figure. */
+  /*
+    Stat tiles: a tone edge and a tone-coloured figure. The whole border
+    lives here because border utilities on the tile would override the edge.
+  */
   .stat-tile {
-    border-left: 3px solid var(--border);
+    border: 1px solid var(--border);
+    border-left-width: 3px;
   }
   .stat-tile[data-tone="pos"] {
     border-left-color: var(--pos);

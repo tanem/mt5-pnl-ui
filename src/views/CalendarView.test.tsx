@@ -70,3 +70,17 @@ test("week column totals net, trades, and traded days for its row", () => {
   expect(within(week).getByText("3 trades · 2 days")).toBeInTheDocument();
   expect(screen.getByRole("columnheader", { name: "Week" })).toBeInTheDocument();
 });
+
+test("a single trade is counted in the singular", () => {
+  const t = Date.UTC(2025, 5, 12, 10) / 1000; // Thu 2025-06-12
+  appStore.setState({
+    status: "ready",
+    snapshot: makeSnapshot({ closed_deals: [deal({ time: t })] }),
+  });
+  render(<CalendarView />);
+  const day = screen.getByRole("gridcell", { name: "12" });
+  expect(within(day).getByText("1 trade")).toBeInTheDocument();
+  const week = screen.getByRole("gridcell", { name: /week 3 total/i });
+  expect(within(week).getByText("1 trade · 1 day")).toBeInTheDocument();
+  expect(screen.getByText(/month total/i)).toHaveTextContent(/· 1 trade$/);
+});
