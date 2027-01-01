@@ -61,8 +61,8 @@ const snapshot = {
 
 // ---------------------------------------------------------------------------
 // Screenshot fixture: deterministic synthetic data that renders like a real
-// trading history, for the README screenshot and visual review
-// (npm run screenshot / npm run visual). Never used by e2e assertions, so
+// trading history, for the README screenshot (npm run screenshot) and the
+// per-view screenshots (npm run verify). Never used by e2e assertions, so
 // the exact figures are free to change — it only has to look plausible.
 
 function mulberry32(seed) {

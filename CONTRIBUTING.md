@@ -16,9 +16,13 @@ npm run dev          # local dev server (Vite, no CSP — see AGENTS.md)
 npm test             # unit tests (Vitest)
 npm run typecheck    # tsc --noEmit
 npm run lint         # eslint
-npm run e2e          # Playwright end-to-end tests
-npm run visual       # capture per-view screenshots to visual-review/ (inspection aid, not a test)
+npm run verify       # build, then check the app in Chromium (first time: npx playwright install chromium)
 ```
+
+`npm run verify` also writes a screenshot of each view to
+`verify-results/screenshots/`. The
+[verify skill](.claude/skills/verify-mt5-pnl-ui/SKILL.md) covers how to
+look at the app with invented data, and what evidence a PR needs.
 
 `npm run build` runs the typecheck and the production build; it also
 injects the Content Security Policy into `dist/index.html` (dev mode does
@@ -31,7 +35,7 @@ exercise it against a real exporter snapshot:
 
 ```bash
 npm run build
-npx serve dist
+npm run preview
 ```
 
 Open the served URL, pick a real `snapshot.json.gz.age`, enter its
