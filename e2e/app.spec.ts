@@ -13,6 +13,16 @@ test("decrypts a snapshot and renders the dashboard", async ({ page }) => {
   await expect(page.getByRole("region", { name: /usd overview/i })).toBeVisible();
   await expect(page.getByRole("region", { name: /eur overview/i })).toBeVisible();
   await expect(page.getByText(/multiple currencies/i)).toBeVisible();
+  // Stat tiles carry the tone edge — a computed-style guard, because border
+  // utilities on the tile once overrode it.
+  for (const [tone, colour] of [
+    ["pos", "rgb(15, 122, 69)"],
+    ["neg", "rgb(192, 48, 60)"],
+    ["neutral", "rgb(221, 216, 205)"],
+  ]) {
+    const tile = page.locator(`.stat-tile[data-tone="${tone}"]`).first();
+    await expect(tile).toHaveCSS("border-left", `3px solid ${colour}`);
+  }
 
   // Navigate all views
   await page.getByRole("link", { name: "Calendar" }).click();

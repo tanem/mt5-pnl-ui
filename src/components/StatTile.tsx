@@ -7,7 +7,7 @@ interface Props {
 export default function StatTile({ label, value, tone = "neutral" }: Props) {
   return (
     <div
-      className="stat-tile rounded-md border border-border bg-surface py-2.5 pr-3 pl-3"
+      className="stat-tile rounded-md bg-surface py-2.5 pr-3 pl-2.5"
       data-tone={tone}
     >
       <div className="text-xs tracking-wide text-muted uppercase">{label}</div>

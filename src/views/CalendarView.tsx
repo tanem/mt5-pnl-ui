@@ -29,6 +29,10 @@ function latestDealTime(deals: ClosedDeal[]): number {
     : Date.now() / 1000;
 }
 
+function count(n: number, noun: string): string {
+  return `${n} ${noun}${n === 1 ? "" : "s"}`;
+}
+
 function WeekCell({
   index,
   week,
@@ -63,7 +67,7 @@ function WeekCell({
         {signedMoney(net, "").trim()}
       </div>
       <div className="text-[0.7rem] text-muted">
-        {trades} trades · {tradedDays} {tradedDays === 1 ? "day" : "days"}
+        {count(trades, "trade")} · {count(tradedDays, "day")}
       </div>
     </div>
   );
@@ -166,7 +170,7 @@ function MonthGrid({ currency, deals }: { currency: string; deals: ClosedDeal[] 
                         {signedMoney(days.get(key)!.net, "").trim()}
                       </div>
                       <div className="text-[0.7rem] text-muted">
-                        {days.get(key)!.trades} trades
+                        {count(days.get(key)!.trades, "trade")}
                       </div>
                     </>
                   )}
@@ -183,7 +187,7 @@ function MonthGrid({ currency, deals }: { currency: string; deals: ClosedDeal[] 
         <span className="font-mono font-semibold text-text tabular-nums">
           {signedMoney(monthNet, currency)}
         </span>{" "}
-        · {monthTrades} trades
+        · {count(monthTrades, "trade")}
       </p>
     </section>
   );
