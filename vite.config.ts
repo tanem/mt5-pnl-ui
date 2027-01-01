@@ -30,6 +30,9 @@ function injectCsp(): Plugin {
 
 export default defineConfig({
   base: "/mt5-pnl-ui/",
+  // Routes live in the URL hash, so a path that does not exist is a missing
+  // file. The default serves index.html with a 200 for it, which hides it.
+  appType: "mpa",
   plugins: [react(), tailwindcss(), injectCsp()],
   test: {
     environment: "jsdom",

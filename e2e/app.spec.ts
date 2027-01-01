@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { dropFixture } from "./fixture";
+import { expect } from "@playwright/test";
+import { dropFixture, test } from "./fixture";
 
 test("decrypts a snapshot and renders the dashboard", async ({ page }) => {
   await page.goto("");
@@ -54,6 +54,27 @@ test("the served page carries the lockdown CSP", async ({ page }) => {
   await page.goto("");
   const csp = page.locator('meta[http-equiv="Content-Security-Policy"]');
   await expect(csp).toHaveAttribute("content", /connect-src 'none'/);
+});
+
+test.describe("a network request from the page", () => {
+  // Chromium reports the one refusal twice.
+  test.use({
+    expectedProblems: [
+      `console error: Connecting to 'http://localhost:4187/' violates the following Content Security Policy directive: "connect-src 'none'". The action has been blocked.`,
+      "console error: Fetch API cannot load http://localhost:4187/. Refused to connect because it violates the document's Content Security Policy.",
+    ],
+  });
+
+  test("is refused by the CSP", async ({ page }) => {
+    await page.goto("");
+    const outcome = await page.evaluate(() =>
+      fetch("/").then(
+        () => "allowed",
+        () => "refused",
+      ),
+    );
+    expect(outcome).toBe("refused");
+  });
 });
 
 test("renders lifetime account returns that survive filtering", async ({ page }) => {

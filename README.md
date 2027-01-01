@@ -49,13 +49,16 @@ that file in memory, and renders the same figures as
 The hosted build is at **<https://tanem.github.io/mt5-pnl-ui/>** — open it
 and pick a snapshot.
 
-To self-host, build and serve the static output from any web server:
+To self-host, build the static output and serve it:
 
 ```bash
 npm ci
 npm run build
-npx serve dist   # or any static file server
+npm run preview   # http://localhost:4173/mt5-pnl-ui/
 ```
+
+Any other static file server works too, as long as it serves the contents
+of `dist` under `/mt5-pnl-ui/`.
 
 The File System Access API (used for the one-click reopen described
 below) requires a secure context — `https://` or `http://localhost`. A

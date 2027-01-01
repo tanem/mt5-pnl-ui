@@ -11,9 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src e2e --no-error-on-unmatched-pattern",
-    "e2e": "playwright test --project=e2e",
-    "screenshot": "playwright test --project=screenshot",
-    "visual": "playwright test --project=visual"
+    "verify": "rm -rf verify-results && playwright test --project=e2e",
+    "screenshot": "playwright test --project=screenshot --reporter=list"
   },
   "dependencies": {
     "@tanstack/react-table": "^8.21.3",

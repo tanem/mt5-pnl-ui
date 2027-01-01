@@ -14,9 +14,8 @@ Design spec:
 npm ci               # install
 npm run dev          # dev server (Vite; no CSP — see Gotchas)
 npm test             # unit tests (Vitest + Testing Library, jsdom)
-npm run e2e          # Playwright end-to-end tests (real worker, real build)
+npm run verify       # build, then check the app in a real browser; follow .claude/skills/verify-mt5-pnl-ui/SKILL.md before a PR
 npm run screenshot   # regenerate docs/screenshot.png (Overview, screenshot fixture)
-npm run visual       # capture per-view screenshots to visual-review/ (screenshot fixture; inspection aid, not a test)
 npm run build        # tsc --noEmit && vite build (injects the CSP)
 npm run typecheck    # tsc --noEmit only
 npm run lint         # eslint src e2e
@@ -78,8 +77,8 @@ Data flow: `.age` file → **pipeline** → **worker** → **store** →
 - **CSP is build-only.** `vite.config.ts`'s `injectCsp` plugin
   (`apply: "build"`) adds the `connect-src 'none'` meta tag to
   `dist/index.html`; `npm run dev` serves an unrestricted page. Verify
-  the CSP with `npm run build && grep "connect-src" dist/index.html`,
-  not by loading the dev server.
+  the CSP with `npm run verify`, which checks the built page, not by
+  loading the dev server.
 - **Tailwind utilities beat `@layer base` rules.** Utility classes sit in
   the later `utilities` cascade layer, so a utility on an element (e.g.
   `bg-surface`) silently overrides `@layer base` styling for the same
@@ -124,7 +123,7 @@ Data flow: `.age` file → **pipeline** → **worker** → **store** →
   vendored schema file itself), and `SUPPORTED_SCHEMA` in
   `src/lib/snapshot/version.ts`. Update all three in the same change.
 - **`docs/screenshot.png` is generated**, by `npm run screenshot` (a
-  Playwright project excluded from `npm run e2e`, capturing the
+  Playwright project excluded from `npm run verify`, capturing the
   Overview view from the dedicated screenshot fixture
   (`e2e/fixtures/screenshot.json.gz.age`; both fixtures are written by
   `scripts/build-e2e-fixture.mjs`)). Refresh and commit it after

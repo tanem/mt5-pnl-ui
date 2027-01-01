@@ -1,8 +1,8 @@
-// Not part of the e2e suite: captures docs/screenshot.png for the
+// Not part of npm run verify: captures docs/screenshot.png for the
 // README (npm run screenshot). Rerun and commit the image after
 // visible UI changes.
-import { expect, test } from "@playwright/test";
-import { dropFixture } from "./fixture";
+import { expect } from "@playwright/test";
+import { dropFixture, test } from "./fixture";
 
 test.use({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
 

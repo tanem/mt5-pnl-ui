@@ -1,19 +1,38 @@
 import { defineConfig } from "@playwright/test";
 
+// Not Vite's default port, so a preview that is open there is left alone.
+const PORT = 4187;
+const BASE_URL = `http://localhost:${PORT}/mt5-pnl-ui/`;
+
 export default defineConfig({
   testDir: "e2e",
-  projects: [
-    { name: "e2e", testIgnore: ["**/screenshot.spec.ts", "**/visual.spec.ts"] },
-    // Not a test: regenerates docs/screenshot.png (npm run screenshot).
-    { name: "screenshot", testMatch: "**/screenshot.spec.ts" },
-    // Not a test: captures per-view screenshots into visual-review/
-    // (npm run visual) for visual inspection after UI changes.
-    { name: "visual", testMatch: "**/visual.spec.ts" },
+  forbidOnly: Boolean(process.env.CI),
+  fullyParallel: true,
+  outputDir: "verify-results/traces",
+  reporter: [
+    ["list"],
+    ["html", { open: "never", outputFolder: "verify-results/report" }],
   ],
-  use: { baseURL: "http://localhost:4173/mt5-pnl-ui/" },
+  projects: [
+    { name: "e2e", testIgnore: "**/screenshot.spec.ts" },
+    // Not a test: regenerates docs/screenshot.png (npm run screenshot).
+    // Writes elsewhere, so that it leaves the results of npm run verify alone.
+    {
+      name: "screenshot",
+      testMatch: "**/screenshot.spec.ts",
+      outputDir: "test-results",
+    },
+  ],
+  use: {
+    baseURL: BASE_URL,
+    trace: "retain-on-failure",
+  },
   webServer: {
-    command: "npm run build && npm run preview",
-    url: "http://localhost:4173/mt5-pnl-ui/",
-    reuseExistingServer: !process.env.CI,
+    command: `node scripts/build-e2e-fixture.mjs && npm run build && npm run preview -- --port ${PORT} --strictPort`,
+    // Shows why a build failed.
+    stdout: "pipe",
+    // Waits for this command's own server. Polling the URL would also accept
+    // one from another checkout, which serves a different build.
+    wait: { stdout: /Local/ },
   },
 });

@@ -1,13 +1,12 @@
-// Not part of the e2e suite: captures one screenshot per view into
-// visual-review/ (git-ignored) so UI changes can be inspected in a real
-// browser render (npm run visual). jsdom-based unit tests cannot see
-// layout, and the e2e suite only asserts DOM structure — these captures
-// are the "does it look right" check. Not assertions; nothing fails on
-// visual differences.
-import { expect, test, type Page } from "@playwright/test";
-import { dropFixture } from "./fixture";
+// Captures one screenshot per view into verify-results/screenshots/
+// (git-ignored) so UI changes can be inspected in a real browser render.
+// jsdom-based unit tests cannot see layout, and app.spec.ts only asserts
+// DOM structure — these captures are the "does it look right" check.
+// Nothing fails on visual differences.
+import { expect, type Page } from "@playwright/test";
+import { dropFixture, test } from "./fixture";
 
-const OUT = "visual-review";
+const OUT = "verify-results/screenshots";
 
 test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -21,6 +20,12 @@ async function load(page: Page): Promise<void> {
   ).toBeVisible();
   await page.waitForTimeout(1200); // let ECharts animations settle
 }
+
+test("captures the load screen", async ({ page }) => {
+  await page.goto("");
+  await expect(page.getByLabel(/passphrase/i)).toBeVisible();
+  await page.screenshot({ path: `${OUT}/load-screen.png`, fullPage: true });
+});
 
 test("captures Overview, with and without a chart tooltip", async ({ page }) => {
   await load(page);
@@ -48,6 +53,7 @@ test("captures the Calendar in light and dark themes", async ({ page }) => {
   await load(page);
   await page.getByRole("link", { name: "Calendar" }).click();
   await expect(page.getByRole("grid").first()).toBeVisible();
+  await page.waitForTimeout(300);
   await page.screenshot({ path: `${OUT}/calendar-light.png`, fullPage: true });
   await page.emulateMedia({ colorScheme: "dark" });
   await page.waitForTimeout(200);
