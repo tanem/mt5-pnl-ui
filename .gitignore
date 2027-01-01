@@ -4,3 +4,4 @@ coverage
 e2e/fixtures/*.age
 test-results
 verify-results
+.playwright-cli
