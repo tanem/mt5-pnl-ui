@@ -15,7 +15,7 @@
     "screenshot": "playwright test --project=screenshot --reporter=list"
   },
   "dependencies": {
-    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-table": "^9.0.0",
     "@tanstack/react-virtual": "^3.14.5",
     "age-encryption": "^0.4.0",
     "echarts": "^6.1.0",
