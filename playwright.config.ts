@@ -14,7 +14,22 @@ export default defineConfig({
     ["html", { open: "never", outputFolder: "verify-results/report" }],
   ],
   projects: [
-    { name: "e2e", testIgnore: "**/screenshot.spec.ts" },
+    {
+      name: "chromium",
+      testIgnore: "**/screenshot.spec.ts",
+      use: { browserName: "chromium" },
+    },
+    // views.spec.ts only takes screenshots to look at, so one browser will do.
+    {
+      name: "firefox",
+      testIgnore: ["**/screenshot.spec.ts", "**/views.spec.ts"],
+      use: { browserName: "firefox" },
+    },
+    {
+      name: "webkit",
+      testIgnore: ["**/screenshot.spec.ts", "**/views.spec.ts"],
+      use: { browserName: "webkit" },
+    },
     // Not a test: regenerates docs/screenshot.png (npm run screenshot).
     // Writes elsewhere, so that it leaves the results of npm run verify alone.
     {

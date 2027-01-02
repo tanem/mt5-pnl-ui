@@ -5,7 +5,7 @@ description: Checks mt5-pnl-ui in a real browser. Use before opening a PR that t
 
 # Verify mt5-pnl-ui
 
-`npm test` runs in jsdom, which has no layout or paint, and with the worker mocked. `npm run verify` builds the app with its Content Security Policy, opens it in Chromium, and decrypts an invented snapshot in the real worker. It fails on a console error, a page error or a failed request, as well as on a failed assertion.
+`npm test` runs in jsdom, which has no layout or paint, and with the worker mocked. `npm run verify` builds the app with its Content Security Policy, opens it in Chromium, Firefox and WebKit (the engine Safari uses), and decrypts an invented snapshot in the real worker. It fails on a console error, a page error or a failed request, as well as on a failed assertion.
 
 Use only the invented fixtures that `scripts/build-e2e-fixture.mjs` writes. Never load, describe or screenshot a real snapshot.
 
@@ -14,13 +14,14 @@ Use only the invented fixtures that `scripts/build-e2e-fixture.mjs` writes. Neve
 ```
 npm run verify
 npm run verify -- -g "wrong passphrase"
+npx playwright test --project=webkit   # one browser
 ```
 
-The first run on a machine needs `npx playwright install chromium`.
+The first run on a machine needs `npx playwright install chromium firefox webkit`.
 
 Then look at `verify-results/screenshots/<view>.png` for each view your change affects. A pass means the assertions held, not that the page looks right. For a failure, the output names a trace, and `verify-results/report` has the whole run.
 
-The assertions are in `e2e/app.spec.ts`, and the screenshots in `e2e/views.spec.ts`. A new view needs both. Import `test` from `e2e/fixture.ts`, not from Playwright, or browser errors go unnoticed. `npm run lint` checks that. A test that causes an error on purpose lists each one in `expectedProblems`.
+The assertions are in `e2e/app.spec.ts`, and the screenshots, which are from Chromium only, in `e2e/views.spec.ts`. A new view needs both. Import `test` from `e2e/fixture.ts`, not from Playwright, or browser errors go unnoticed. `npm run lint` checks that. A test that causes an error on purpose lists each one in `expectedProblems`.
 
 ## Look at the app
 

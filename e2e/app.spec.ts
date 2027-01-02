@@ -60,6 +60,28 @@ test("wrong passphrase shows the decrypt error and recovers", async ({ page }) =
   await expect(page.getByRole("region", { name: /usd overview/i })).toBeVisible();
 });
 
+test("without the File System Access API, the standard file picker opens a snapshot", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(
+    browserName === "chromium",
+    "Chromium has the File System Access API, so it never shows this input.",
+  );
+  await page.goto("");
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByLabel(/snapshot file/i).click();
+  await (await chooser).setFiles("e2e/fixtures/snapshot.json.gz.age");
+  await page.getByLabel(/passphrase/i).fill("e2e-passphrase");
+  await page.getByRole("button", { name: /unlock/i }).click();
+  await expect(page.getByRole("region", { name: /usd overview/i })).toBeVisible();
+
+  // A returning visit has to pick the file again.
+  await page.reload();
+  await expect(page.getByLabel(/snapshot file/i)).toHaveValue("");
+  await expect(page.getByRole("button", { name: /reopen/i })).toHaveCount(0);
+});
+
 test("the served page carries the lockdown CSP", async ({ page }) => {
   await page.goto("");
   const csp = page.locator('meta[http-equiv="Content-Security-Policy"]');
@@ -67,16 +89,30 @@ test("the served page carries the lockdown CSP", async ({ page }) => {
 });
 
 test.describe("a network request from the page", () => {
-  // Chromium reports the one refusal twice.
-  test.use({
-    expectedProblems: [
+  // Each browser words the refusal its own way.
+  const refusals = {
+    // Chromium reports the one refusal twice.
+    chromium: [
       `console error: Connecting to 'http://localhost:4187/' violates the following Content Security Policy directive: "connect-src 'none'". The action has been blocked.`,
       "console error: Fetch API cannot load http://localhost:4187/. Refused to connect because it violates the document's Content Security Policy.",
     ],
+    // Firefox adds a line number from inside Playwright, so match the rest.
+    firefox: [
+      /^console error: \[JavaScript Error: "Content-Security-Policy: The page’s settings blocked the loading of a resource \(connect-src\) at http:\/\/localhost:4187\/ because it violates the following directive: “connect-src 'none'”/,
+    ],
+    webkit: [
+      "console error: Refused to connect to http://localhost:4187/ because it does not appear in the connect-src directive of the Content Security Policy.",
+    ],
+  };
+  test.use({
+    expectedProblems: ({ browserName }, provide) =>
+      provide(refusals[browserName]),
   });
 
   test("is refused by the CSP", async ({ page }) => {
     await page.goto("");
+    // Firefox can report the refusal just after the fetch has failed.
+    const reported = page.waitForEvent("console", (m) => m.type() === "error");
     const outcome = await page.evaluate(() =>
       fetch("/").then(
         () => "allowed",
@@ -84,6 +120,7 @@ test.describe("a network request from the page", () => {
       ),
     );
     expect(outcome).toBe("refused");
+    await reported;
   });
 });
 

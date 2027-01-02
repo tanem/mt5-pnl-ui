@@ -16,10 +16,10 @@ npm run dev          # local dev server (Vite, no CSP — see AGENTS.md)
 npm test             # unit tests (Vitest)
 npm run typecheck    # tsc --noEmit
 npm run lint         # eslint
-npm run verify       # build, then check the app in Chromium (first time: npx playwright install chromium)
+npm run verify       # build, then check the app in Chromium, Firefox and WebKit (first time: npx playwright install chromium firefox webkit)
 ```
 
-`npm run verify` also writes a screenshot of each view to
+`npm run verify` also writes a Chromium screenshot of each view to
 `verify-results/screenshots/`. The
 [verify skill](.agents/skills/verify-mt5-pnl-ui/SKILL.md) covers how to
 look at the app with invented data, and what evidence a PR needs.

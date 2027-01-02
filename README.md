@@ -24,9 +24,10 @@ currency](docs/screenshot.png)
 The [exporter](https://github.com/tanem/mt5-pnl-exporter) runs on the
 Windows host where MT5 lives and writes one
 [age](https://age-encryption.org)-encrypted file. This app runs in a
-browser — any OS, no install — decrypts
-that file in memory, and renders the same figures as
-[mt5-pnl-cli](https://github.com/tanem/mt5-pnl-cli), visually.
+browser — no install; tested on Linux in Chromium, Firefox and WebKit
+(the engine Safari uses) — decrypts that file in memory, and renders the
+same figures as [mt5-pnl-cli](https://github.com/tanem/mt5-pnl-cli),
+visually.
 
 ## Why
 
@@ -61,9 +62,9 @@ Any other static file server works too, as long as it serves the contents
 of `dist` under `/mt5-pnl-ui/`.
 
 The File System Access API (used for the one-click reopen described
-below) requires a secure context — `https://` or `http://localhost`. A
-plain `file://` open works for the drag-and-drop and file-picker paths
-but not for reopen.
+below) requires a secure context — `https://` or `http://localhost`.
+Opening `index.html` from disk (`file://`) doesn't work: the browser
+blocks its script.
 
 ## Opening a snapshot
 
