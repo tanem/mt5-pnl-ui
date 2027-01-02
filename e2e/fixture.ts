@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 interface Checks {
   /** Problems a test causes on purpose. Exactly these have to happen. */
-  expectedProblems: string[];
+  expectedProblems: (string | RegExp)[];
   failOnProblems: void;
 }
 
@@ -34,7 +34,13 @@ export const test = base.extend<Checks>({
           problems.push(`${response.status()}: ${response.url()}`);
       });
       await use();
-      expect(problems, "problems in the browser").toEqual(expectedProblems);
+      expect(problems, "problems in the browser").toEqual(
+        expectedProblems.map((expected) =>
+          typeof expected === "string"
+            ? expected
+            : expect.stringMatching(expected),
+        ),
+      );
     },
     { auto: true },
   ],
