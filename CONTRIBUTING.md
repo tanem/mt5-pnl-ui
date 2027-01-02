@@ -21,7 +21,7 @@ npm run verify       # build, then check the app in Chromium (first time: npx pl
 
 `npm run verify` also writes a screenshot of each view to
 `verify-results/screenshots/`. The
-[verify skill](.claude/skills/verify-mt5-pnl-ui/SKILL.md) covers how to
+[verify skill](.agents/skills/verify-mt5-pnl-ui/SKILL.md) covers how to
 look at the app with invented data, and what evidence a PR needs.
 
 `npm run build` runs the typecheck and the production build; it also
@@ -64,5 +64,5 @@ release or tag step.
 See [`AGENTS.md`](AGENTS.md) — the canonical reference for coding style,
 architectural rules, and gotchas (British/Commonwealth English, the
 worker/store/selectors/views architecture, the mixed-currency guard, the
-build-only CSP). Coding agents load it automatically (Claude Code via the
-one-line `CLAUDE.md` import), but it reads as a normal project doc.
+build-only CSP). Coding agents load it automatically, but it reads as a
+normal project doc.

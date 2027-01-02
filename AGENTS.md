@@ -14,7 +14,7 @@ Design spec:
 npm ci               # install
 npm run dev          # dev server (Vite; no CSP — see Gotchas)
 npm test             # unit tests (Vitest + Testing Library, jsdom)
-npm run verify       # build, then check the app in a real browser; follow .claude/skills/verify-mt5-pnl-ui/SKILL.md before a PR
+npm run verify       # build, then check the app in a real browser; follow .agents/skills/verify-mt5-pnl-ui/SKILL.md before a PR
 npm run screenshot   # regenerate docs/screenshot.png (Overview, screenshot fixture)
 npm run build        # tsc --noEmit && vite build (injects the CSP)
 npm run typecheck    # tsc --noEmit only
